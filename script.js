@@ -61,9 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
             car:
                 document.getElementById("clientCar").value.trim() ||
                 "Бытовая техника",
-            problem:
-                "[VOLT 72] " +
-                (problemInput.value.trim() || "Запрос на выезд мастера"),
+            problem: problemInput.value.trim() || "Запрос на выезд мастера",
         };
 
         try {
