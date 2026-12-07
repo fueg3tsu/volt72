@@ -25,7 +25,7 @@ const SITE_CONFIG = {
         "Все районы Тюмени (Центр, КПД, Зарека, Тюменская слобода, Мыс, ММС)",
     telegramHandle: "@volt72_service",
     workHours: "Ежедневно: 08:00 - 22:00",
-    workerUrl: "https://" + "hybrid72-leads.fugetsu671.workers.dev",
+    workerUrl: "https://" + "volt72-leads.fugetsu671.workers.dev",
     services: [
         {
             title: "Ремонт стиральных машин",
