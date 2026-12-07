@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title id="pageTitle">Сервис</title>
+        <link rel="stylesheet" href="style.css"/>
+    </head>
+    <body>
+        <header class="header">
+            <div class="container header-inner">
+                <a href="#" class="brand">
+                    <img src="logo.jpg" alt="Логотип" class="brand-logo"/>
+                    <div>
+                        <div class="brand-name" id="brandName"></div>
+                        <div class="brand-sub" id="brandTagline"></div>
+                    </div>
+                </a>
+                <nav class="nav">
+                    <a href="#services">Услуги</a>
+                    <a href="#lead">Оставить заявку</a>
+                    <a href="#contacts">Контакты</a>
+                </nav>
+                <a href="#" class="header-phone" id="headerPhone"></a>
+            </div>
+        </header>
+        <main>
+            <section class="hero">
+                <div class="container hero-grid">
+                    <div>
+                        <div class="hero-badge" id="heroBadge"></div>
+                        <h1 id="heroTitle"></h1>
+                        <p class="hero-sub" id="heroSubtitle"></p>
+                        <div class="hero-actions">
+                            <a href="#lead" class="btn-primary">Записаться / Оставить заявку</a>
+                            <a href="#services" class="btn-secondary">Смотреть список работ</a>
+                        </div>
+                    </div>
+                    <div class="hero-specs" id="heroSpecs"></div>
+                </div>
+            </section>
+            <section id="services" class="section">
+                <div class="container">
+                    <div class="section-head">
+                        <h2>Направления работ</h2>
+                        <p>Нажмите на нужный пункт, чтобы посмотреть состав работ и записаться</p>
+                    </div>
+                    <div class="services-list" id="servicesList"></div>
+                </div>
+            </section>
+            <section id="lead" class="section">
+                <div class="container">
+                    <div class="section-head">
+                        <h2>Оставить заявку</h2>
+                        <p>Заявка сразу попадает мастеру в Telegram</p>
+                    </div>
+                    <div class="lead-grid">
+                        <form id="leadForm" class="lead-form">
+                            <label for="car">Марка / модель / объект *</label>
+                            <input type="text" id="car" required placeholder="Укажите модель или объект"/>
+                            <label for="symptoms">Что беспокоит или какая услуга нужна *</label>
+                            <textarea id="symptoms" rows="4" required placeholder="Опишите задачу или симптомы..."></textarea>
+                            <label for="errors">Дополнительная информация</label>
+                            <input type="text" id="errors" placeholder="Год выпуска, коды ошибок или пожелания"/>
+                            <label for="phone">Телефон или Telegram для связи *</label>
+                            <input type="text" id="phone" required placeholder="+7 (900) 123-45-67 или @username"/>
+                            <button type="submit" id="submitBtn" class="btn-primary">Отправить заявку мастеру</button>
+                            <div id="formStatus" class="form-status"></div>
+                        </form>
+                        <div id="contacts" class="contacts-card">
+                            <h3>Город и адрес</h3><p id="contactAddress"></p>
+                            <h3>Телефон для записи</h3><p><a href="#" id="contactPhone"></a></p>
+                            <h3>Мессенджеры</h3><p id="contactTelegram"></p>
+                            <h3>Режим работы</h3><p id="contactHours"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="footer"><div class="container" id="footerCopy"></div></footer>
+        <script src="config.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
