@@ -1,84 +1,95 @@
 <!DOCTYPE html>
 <html lang="ru">
-    <head>
-        <meta charset="UTF-8"/>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-        <title id="pageTitle">Сервис</title>
-        <link rel="stylesheet" href="style.css"/>
-    </head>
-    <body>
-        <header class="header">
-            <div class="container header-inner">
-                <a href="#" class="brand">
-                    <img src="logo.jpg" alt="Логотип" class="brand-logo"/>
-                    <div>
-                        <div class="brand-name" id="brandName"></div>
-                        <div class="brand-sub" id="brandTagline"></div>
-                    </div>
-                </a>
-                <nav class="nav">
-                    <a href="#services">Услуги</a>
-                    <a href="#lead">Оставить заявку</a>
-                    <a href="#contacts">Контакты</a>
-                </nav>
-                <a href="#" class="header-phone" id="headerPhone"></a>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOLT 72 | Выездной ремонт бытовой техники в Тюмени</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="brand-block">
+                <span class="brand-name" id="brandName">VOLT 72</span>
+                <span class="brand-sub" id="brandTagline">Выездной ремонт бытовой техники в Тюмени</span>
             </div>
-        </header>
-        <main>
-            <section class="hero">
-                <div class="container hero-grid">
-                    <div>
-                        <div class="hero-badge" id="heroBadge"></div>
-                        <h1 id="heroTitle"></h1>
-                        <p class="hero-sub" id="heroSubtitle"></p>
-                        <div class="hero-actions">
-                            <a href="#lead" class="btn-primary">Записаться / Оставить заявку</a>
-                            <a href="#services" class="btn-secondary">Смотреть список работ</a>
+            <div class="header-contacts">
+                <span class="work-time" id="workHours">Ежедневно 08:00 - 22:00</span>
+                <a href="tel:+79000000000" class="phone-link" id="phoneLink">+7 (900) 000-00-00</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="intro-box">
+            <div class="intro-main">
+                <h1 id="heroTitle">Ремонт стиральных машин, холодильников и посудомоек на дому в Тюмени</h1>
+                <p class="intro-desc" id="heroSubtitle">Приезжаю со своим инструментом и ходовыми запчастями в течение 40-60 минут. Называю точную стоимость после проверки на месте до начала разборки.</p>
+                <div class="intro-actions">
+                    <a href="#order-form" class="btn-primary">Вызвать мастера на дом</a>
+                    <a href="#price-list" class="btn-secondary">Посмотреть расценки</a>
+                </div>
+            </div>
+            <div class="intro-facts" id="specsContainer"></div>
+        </section>
+
+        <section class="section-block" id="price-list">
+            <div class="section-head">
+                <h2>Основные работы и ориентировочные цены</h2>
+                <span class="section-note">Выезд и диагностика - 0 ₽ при согласии на ремонт (500 ₽ при отказе)</span>
+            </div>
+            <div class="price-table" id="servicesContainer"></div>
+        </section>
+
+        <section class="section-block order-section" id="order-form">
+            <div class="order-grid">
+                <div class="order-info">
+                    <h2>Оставить заявку на выезд</h2>
+                    <p>Укажите технику, что именно сломалось и ваш номер. Перезвоню в течение 5-10 минут, сориентирую по цене и согласуем удобное время приезда.</p>
+                    <div class="info-rows">
+                        <div class="info-row">
+                            <span class="info-label">Районы работы:</span>
+                            <span id="addressText">Все районы Тюмени (Центр, КПД, Зарека, Тюменская слобода, Мыс, ММС)</span>
                         </div>
-                    </div>
-                    <div class="hero-specs" id="heroSpecs"></div>
-                </div>
-            </section>
-            <section id="services" class="section">
-                <div class="container">
-                    <div class="section-head">
-                        <h2>Направления работ</h2>
-                        <p>Нажмите на нужный пункт, чтобы посмотреть состав работ и записаться</p>
-                    </div>
-                    <div class="services-list" id="servicesList"></div>
-                </div>
-            </section>
-            <section id="lead" class="section">
-                <div class="container">
-                    <div class="section-head">
-                        <h2>Оставить заявку</h2>
-                        <p>Заявка сразу попадает мастеру в Telegram</p>
-                    </div>
-                    <div class="lead-grid">
-                        <form id="leadForm" class="lead-form">
-                            <label for="car">Марка / модель / объект *</label>
-                            <input type="text" id="car" required placeholder="Укажите модель или объект"/>
-                            <label for="symptoms">Что беспокоит или какая услуга нужна *</label>
-                            <textarea id="symptoms" rows="4" required placeholder="Опишите задачу или симптомы..."></textarea>
-                            <label for="errors">Дополнительная информация</label>
-                            <input type="text" id="errors" placeholder="Год выпуска, коды ошибок или пожелания"/>
-                            <label for="phone">Телефон или Telegram для связи *</label>
-                            <input type="text" id="phone" required placeholder="+7 (900) 123-45-67 или @username"/>
-                            <button type="submit" id="submitBtn" class="btn-primary">Отправить заявку мастеру</button>
-                            <div id="formStatus" class="form-status"></div>
-                        </form>
-                        <div id="contacts" class="contacts-card">
-                            <h3>Город и адрес</h3><p id="contactAddress"></p>
-                            <h3>Телефон для записи</h3><p><a href="#" id="contactPhone"></a></p>
-                            <h3>Мессенджеры</h3><p id="contactTelegram"></p>
-                            <h3>Режим работы</h3><p id="contactHours"></p>
+                        <div class="info-row">
+                            <span class="info-label">Прямой Telegram:</span>
+                            <span id="tgText">@volt72_service</span>
                         </div>
                     </div>
                 </div>
-            </section>
-        </main>
-        <footer class="footer"><div class="container" id="footerCopy"></div></footer>
-        <script src="config.js"></script>
-        <script src="script.js"></script>
-    </body>
+
+                <form id="leadForm" class="lead-form">
+                    <div class="field-group">
+                        <label for="clientName">Как к вам обращаться</label>
+                        <input type="text" id="clientName" name="name" placeholder="Например: Алексей" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="clientPhone">Телефон для связи</label>
+                        <input type="tel" id="clientPhone" name="phone" placeholder="+7 (___) ___-__-__" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="clientCar">Техника и марка</label>
+                        <input type="text" id="clientCar" name="car" placeholder="Стиральная машина Bosch / Холодильник Indesit">
+                    </div>
+                    <div class="field-group">
+                        <label for="clientProblem">Что случилось или нужная услуга</label>
+                        <textarea id="clientProblem" name="problem" rows="3" placeholder="Не сливает воду, шумит при отжиме, перестал морозить..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary btn-full" id="submitBtn">Отправить заявку мастеру</button>
+                    <div id="formStatus" class="form-status" style="display: none;"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>VOLT 72 - Частный сервис по ремонту бытовой техники, г. Тюмень</span>
+            <span>Гарантия на выполненные работы и установленные комплектующие до 12 месяцев</span>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
 </html>

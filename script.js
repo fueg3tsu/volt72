@@ -1,154 +1,95 @@
 document.addEventListener("DOMContentLoaded", () => {
-    document.getElementById("pageTitle").textContent =
-        SITE_CONFIG.brandName + " | " + SITE_CONFIG.brandTagline;
     document.getElementById("brandName").textContent = SITE_CONFIG.brandName;
     document.getElementById("brandTagline").textContent =
         SITE_CONFIG.brandTagline;
-    document.getElementById("heroBadge").textContent = SITE_CONFIG.heroBadge;
     document.getElementById("heroTitle").textContent = SITE_CONFIG.heroTitle;
     document.getElementById("heroSubtitle").textContent =
         SITE_CONFIG.heroSubtitle;
+    document.getElementById("workHours").textContent = SITE_CONFIG.workHours;
+    document.getElementById("addressText").textContent = SITE_CONFIG.address;
+    document.getElementById("tgText").textContent = SITE_CONFIG.telegramHandle;
 
-    const specsBox = document.getElementById("heroSpecs");
-    SITE_CONFIG.specs.forEach((sp) => {
+    const phoneLink = document.getElementById("phoneLink");
+    phoneLink.textContent = SITE_CONFIG.phoneDisplay;
+    phoneLink.href = "tel:" + SITE_CONFIG.phoneRaw;
+
+    const specsContainer = document.getElementById("specsContainer");
+    SITE_CONFIG.specs.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "fact-item";
+        div.innerHTML = `<span class="fact-label">${item.label}</span><span class="fact-val">${item.val}</span>`;
+        specsContainer.appendChild(div);
+    });
+
+    const servicesContainer = document.getElementById("servicesContainer");
+    const problemInput = document.getElementById("clientProblem");
+
+    SITE_CONFIG.services.forEach((srv) => {
         const row = document.createElement("div");
-        row.className = "spec-row";
-        row.innerHTML =
-            '<div class="spec-label">' +
-            sp.label +
-            '</div><div class="spec-val">' +
-            sp.val +
-            "</div>";
-        specsBox.appendChild(row);
-    });
-
-    const headerPhone = document.getElementById("headerPhone");
-    headerPhone.textContent = SITE_CONFIG.phoneDisplay;
-    headerPhone.href = "tel:" + SITE_CONFIG.phoneRaw;
-
-    const contactPhone = document.getElementById("contactPhone");
-    contactPhone.textContent = SITE_CONFIG.phoneDisplay;
-    contactPhone.href = "tel:" + SITE_CONFIG.phoneRaw;
-
-    document.getElementById("contactAddress").textContent = SITE_CONFIG.address;
-    document.getElementById("contactTelegram").textContent =
-        "Telegram: " + SITE_CONFIG.telegramHandle;
-    document.getElementById("contactHours").textContent = SITE_CONFIG.workHours;
-    document.getElementById("footerCopy").textContent =
-        "© " +
-        new Date().getFullYear() +
-        " «" +
-        SITE_CONFIG.brandName +
-        " | " +
-        SITE_CONFIG.brandTagline +
-        "».";
-
-    const listContainer = document.getElementById("servicesList");
-    SITE_CONFIG.services.forEach((srv, idx) => {
-        const item = document.createElement("div");
-        item.className = idx === 0 ? "service-item active" : "service-item";
-        item.innerHTML =
-            '<button type="button" class="service-header">' +
-            '<div class="service-title-wrap">' +
-            '<span class="service-num">' +
-            srv.num +
-            "</span>" +
-            '<span class="service-title">' +
-            srv.title +
-            "</span>" +
-            "</div>" +
-            '<div class="service-meta">' +
-            '<span class="service-tag">' +
-            srv.tag +
-            "</span>" +
-            '<span class="service-toggle">+</span>' +
-            "</div>" +
-            "</button>" +
-            '<div class="service-body">' +
-            '<div class="service-body-inner">' +
-            '<p class="service-desc">' +
-            srv.desc +
-            "</p>" +
-            '<button type="button" class="btn-book-service" data-service="' +
-            srv.title +
-            '">Выбрать услугу</button>' +
-            "</div>" +
-            "</div>";
-        listContainer.appendChild(item);
-    });
-
-    document.querySelectorAll(".service-header").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            const item = btn.parentElement;
-            const isActive = item.classList.contains("active");
+        row.className = "price-row";
+        row.innerHTML = `
+            <div>
+                <div class="price-title">${srv.title}</div>
+                <div class="price-desc">${srv.desc}</div>
+            </div>
+            <div class="price-cost">${srv.price}</div>
+            <button type="button" class="btn-select">Выбрать</button>
+        `;
+        row.querySelector(".btn-select").addEventListener("click", () => {
+            problemInput.value = `Интересует: ${srv.title} (${srv.price}). `;
             document
-                .querySelectorAll(".service-item")
-                .forEach((el) => el.classList.remove("active"));
-            if (!isActive) item.classList.add("active");
-        });
-    });
-
-    document.querySelectorAll(".btn-book-service").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            const serviceName = btn.getAttribute("data-service");
-            const symptomsField = document.getElementById("symptoms");
-            if (symptomsField && !symptomsField.value.includes(serviceName)) {
-                symptomsField.value = symptomsField.value
-                    ? serviceName + ". " + symptomsField.value
-                    : serviceName + ": ";
-            }
-            document
-                .getElementById("lead")
+                .getElementById("order-form")
                 .scrollIntoView({ behavior: "smooth" });
-            symptomsField.focus();
+            problemInput.focus();
         });
+        servicesContainer.appendChild(row);
     });
-});
 
-const form = document.getElementById("leadForm");
-const statusBox = document.getElementById("formStatus");
-const submitBtn = document.getElementById("submitBtn");
+    const form = document.getElementById("leadForm");
+    const statusBox = document.getElementById("formStatus");
+    const submitBtn = document.getElementById("submitBtn");
 
-form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const car = document.getElementById("car").value.trim();
-    const symptoms = document.getElementById("symptoms").value.trim();
-    const errors =
-        document.getElementById("errors").value.trim() || "Не указаны";
-    const phone = document.getElementById("phone").value.trim();
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Отправка...";
+        statusBox.style.display = "none";
 
-    submitBtn.disabled = true;
-    statusBox.className = "form-status";
-    statusBox.textContent = "Отправляем заявку мастеру...";
+        const payload = {
+            name: document.getElementById("clientName").value.trim(),
+            phone: document.getElementById("clientPhone").value.trim(),
+            car:
+                document.getElementById("clientCar").value.trim() ||
+                "Бытовая техника",
+            problem:
+                "[VOLT 72] " +
+                (problemInput.value.trim() || "Запрос на выезд мастера"),
+        };
 
-    try {
-        const response = await fetch(SITE_CONFIG.workerUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                auto: car,
-                symptoms: symptoms,
-                errors: errors,
-                contact: phone,
-            }),
-        });
-        const result = await response.json();
-        if (response.ok && result.ok) {
-            statusBox.className = "form-status success";
+        try {
+            const response = await fetch(SITE_CONFIG.workerUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+            const data = await response.json();
+
+            if (response.ok && data.ok) {
+                statusBox.className = "form-status success";
+                statusBox.textContent = `Заявка №${data.leadId || ""} принята. Перезвоню в течение 5-10 минут.`;
+                statusBox.style.display = "block";
+                form.reset();
+            } else {
+                throw new Error(data.error || "Ошибка сервера");
+            }
+        } catch (err) {
+            statusBox.className = "form-status error";
             statusBox.textContent =
-                "Заявка №" +
-                result.id +
-                " принята! Мастер скоро свяжется с вами.";
-            form.reset();
-        } else {
-            throw new Error(result.error || "Ошибка сервера");
+                "Не удалось отправить заявку через форму. Позвоните напрямую по номеру в шапке.";
+            statusBox.style.display = "block";
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Отправить заявку мастеру";
         }
-    } catch (err) {
-        statusBox.className = "form-status error";
-        statusBox.textContent =
-            "Не удалось отправить заявку. Позвоните нам: " +
-            SITE_CONFIG.phoneDisplay;
-    } finally {
-        submitBtn.disabled = false;
-    }
+    });
 });
